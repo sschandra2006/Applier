@@ -1,5 +1,10 @@
 # Applier 3.0 — Resume-First Chrome Extension & Application Assistant
 
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest_V3-4285F4.svg?logo=googlechrome&logoColor=white)](extension/)
+[![Backend](https://img.shields.io/badge/Backend-Node.js_%2B_FastAPI-339933.svg)](backend/)
+[![Security](https://img.shields.io/badge/Vault-AES--256--GCM-informational.svg)](docs/security-and-privacy.md)
+
 Applier 3.0 is a Chrome extension (Manifest V3) and backend service designed exclusively for two primary functions:
 1. **Job-Specific Resume Generation:** Generates tailored, ATS-optimized LaTeX resumes using strictly verified candidate facts and confirmed answers.
 2. **Application Form Autofill:** Automatically detects and fills application fields on third-party employer job portals currently open in Chrome, attaches the generated resume, and enforces an explicit human review barrier before submission.
@@ -98,7 +103,7 @@ npm run build:extension
 ```
 1. Open Google Chrome and navigate to `chrome://extensions/`.
 2. Enable **Developer mode** (toggle in upper right corner).
-3. Click **Load unpacked** and select the `f:/Applier/extension` folder.
+3. Click **Load unpacked** and select the `./extension` folder.
 4. Open any job posting (e.g. Greenhouse or Lever) and click the Applier icon in the Chrome toolbar.
 
 ---
@@ -121,21 +126,21 @@ npm run build:extension
 
 ## Documentation Index
 
-Comprehensive engineering guides are available in the [`docs/`](file:///f:/Applier/docs) directory:
+Comprehensive engineering guides are available in the [`docs/`](docs) directory:
 
-1. [Architecture Specification](file:///f:/Applier/docs/architecture/applier-3.0-architecture.md) — 23-step sequence, state machine, and data flow.
-2. [Local Development Setup](file:///f:/Applier/docs/local-development-setup.md) — Step-by-step developer onboarding.
-3. [Environment Variables Reference](file:///f:/Applier/docs/environment-variables.md) — Full configuration parameter reference.
-4. [Database Migration Guide](file:///f:/Applier/docs/database-migrations.md) — MongoDB schemas, indexes, and migration scripts.
-5. [Chrome Extension Guide](file:///f:/Applier/docs/chrome-extension-guide.md) — Manifest V3 architecture, build steps, and permissions.
-6. [Resume Generation & Vault Guide](file:///f:/Applier/docs/resume-generation-guide.md) — LaTeX templates, provenance, and encryption.
-7. [API Reference](file:///f:/Applier/docs/api-reference.md) — Backend REST endpoints and extension message protocol.
-8. [Testing & Verification Guide](file:///f:/Applier/docs/testing-guide.md) — Unit tests, security audit, and Playwright verification.
-9. [Deployment & Rollback Guide](file:///f:/Applier/docs/deployment-guide.md) — Production container deployment, health checks, and rollbacks.
-10. [Security & Privacy Specification](file:///f:/Applier/docs/security-and-privacy.md) — Threat model, GDPR compliance, and Web Store privacy disclosures.
+1. [Architecture Specification](docs/architecture/applier-3.0-architecture.md) — 23-step sequence, state machine, and data flow.
+2. [Local Development Setup](docs/local-development-setup.md) — Step-by-step developer onboarding.
+3. [Environment Variables Reference](docs/environment-variables.md) — Full configuration parameter reference.
+4. [Database Migration Guide](docs/database-migrations.md) — MongoDB schemas, indexes, and migration scripts.
+5. [Chrome Extension Guide](docs/chrome-extension-guide.md) — Manifest V3 architecture, build steps, and permissions.
+6. [Resume Generation & Vault Guide](docs/resume-generation-guide.md) — LaTeX templates, provenance, and encryption.
+7. [API Reference](docs/api-reference.md) — Backend REST endpoints and extension message protocol.
+8. [Testing & Verification Guide](docs/testing-guide.md) — Unit tests, security audit, and Playwright verification.
+9. [Deployment & Rollback Guide](docs/deployment-guide.md) — Production container deployment, health checks, and rollbacks.
+10. [Security & Privacy Specification](docs/security-and-privacy.md) — Threat model, GDPR compliance, and Web Store privacy disclosures.
 
 ---
 
 ## License
 
-ISC License. Copyright (c) 2026 Applier Engineering Team.
+ISC License — see [LICENSE](LICENSE).
