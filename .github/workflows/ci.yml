@@ -23,7 +23,20 @@ jobs:
       - run: cd shared && npm ci
       - run: cd browser-worker && npm ci
       - run: cd backend && npm ci
-      - run: cd backend && npm test
+      - name: Install Playwright Chromium
+        run: |
+          cd backend && npx playwright install --with-deps chromium
+          cd ../browser-worker && npx playwright install chromium
+      - name: Run backend tests
+        env:
+          NODE_ENV: test
+          USE_IN_MEMORY_QUEUE: 'true'
+          MONGO_URI: mongodb://127.0.0.1:27017/applier
+          FIREBASE_PROJECT_ID: applier-ci-test
+          FIREBASE_CLIENT_EMAIL: ci-test@applier-ci-test.iam.gserviceaccount.com
+          FIREBASE_PRIVATE_KEY: "ci-placeholder-private-key"
+          JWT_SECRET: ci-placeholder-jwt-secret
+        run: cd backend && npm test
 
   frontend-tests:
     runs-on: ubuntu-latest
