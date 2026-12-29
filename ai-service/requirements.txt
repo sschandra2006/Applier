@@ -9,4 +9,9 @@ json_repair
 beautifulsoup4
 requests
 chromadb
+pymupdf
+python-docx
+pillow
+pytesseract
+python-json-logger
 
