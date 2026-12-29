@@ -70,7 +70,7 @@ export class FileSecurityService {
 
     // Strip path separators, null bytes, and directory traversal tokens
     let clean = rawFilename.replace(/\0/g, '').replace(/%00/gi, '');
-    clean = path.basename(clean);
+    clean = path.posix.basename(clean.replace(/\\/g, '/'));
     clean = clean.replace(/(\.\.[\/\\])+/g, '');
     // Keep only alphanumeric characters, dots, dashes, underscores
     clean = clean.replace(/[^a-zA-Z0-9._-]/g, '_');
